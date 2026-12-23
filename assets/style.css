@@ -103,3 +103,16 @@ pre .c,pre .c1{color:#87928b}pre .k,pre .nb,pre .kd{color:var(--green)}pre .s,pr
 @media(max-width:860px){.read{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.code pre{padding:54px 16px 16px}.intro.home{padding:56px 0 60px}.lead{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+
+/* Timelines run vertically on phones and small screens */
+@media(max-width:930px){
+  .line{flex-direction:column;gap:0}
+  .line li{flex:none;padding-bottom:26px}
+  .line li::before{left:7px;right:auto;top:12px;bottom:-12px;width:1px;height:auto}
+  .line li::after{top:5px}
+  .line li:last-child{padding-bottom:0}
+  .line li:last-child::before{display:none}
+  .line a,.line div{padding:0 0 0 34px}
+}
+
+
