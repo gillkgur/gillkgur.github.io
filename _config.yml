@@ -1,18 +1,18 @@
 # Edit this block first. The whole site reads from it.
-name: "Your Name"
-handle: "yourname"              # shown top left as ~/yourname
-role: "SOC and incident response analyst in training."
-intro: "I dig through logs, packets and memory until the story adds up, then write it down."
-email: "you@example.com"        # public! use a separate address, or "" to hide it
-github: "yourusername"          # just the username
-linkedin: "yourprofile"         # the part after linkedin.com/in/
+name: "Gurjot Gill"
+handle: "gillkgur"              # shown top left as ~/yourname
+role: "Cybersecurity Engineer"
+intro: "Offensive security background, now building out my defensive skills and exploring AI red teaming."
+email: ""        # public! use a separate address, or "" to hide it
+github: "gillkgur"          # just the username
+linkedin: "gillkgur"         # the part after linkedin.com/in/
 
 # Must match your repo: https://<username>.github.io
-url: "https://yourusername.github.io"
+url: "https://gillkgur.github.io"
 baseurl: ""
 
-title: "Your Name"
-description: "Blue team walkthroughs, projects and playbooks."
+title: "Gurjot Gill"
+description: "Offensive security background, now building out my defensive skills and exploring AI red teaming."
 timezone: America/Los_Angeles
 permalink: /posts/:title.html
 
