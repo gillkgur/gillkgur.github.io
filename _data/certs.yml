@@ -1,0 +1,6 @@
+# The certs section stays hidden until you add one here. Remove the # signs:
+#
+# - name: "Certification name"
+#   issuer: "Who issued it"
+#   date: "2027-03"
+#   link: "https://link-to-your-badge"

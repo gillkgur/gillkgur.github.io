@@ -1,0 +1,27 @@
+# Edit this block first. The whole site reads from it.
+name: "Your Name"
+handle: "yourname"              # shown top left as ~/yourname
+role: "SOC and incident response analyst in training."
+intro: "I dig through logs, packets and memory until the story adds up, then write it down."
+email: "you@example.com"        # public! use a separate address, or "" to hide it
+github: "yourusername"          # just the username
+linkedin: "yourprofile"         # the part after linkedin.com/in/
+
+# Must match your repo: https://<username>.github.io
+url: "https://yourusername.github.io"
+baseurl: ""
+
+title: "Your Name"
+description: "Blue team walkthroughs, projects and playbooks."
+timezone: America/Los_Angeles
+permalink: /posts/:title.html
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, kind: walkthrough }
+
+exclude: [README.md]

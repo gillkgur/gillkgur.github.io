@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{% include grid.html class="strip" %}
+{% include header.html %}
+<article class="wrap">
+  <div class="intro">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+    <p class="meta"><span>{{ page.type | default: page.kind }}</span>{% if page.platform %}<span>{{ page.platform }}</span>{% endif %}{% if page.level %}<span class="gold">{{ page.level }}</span>{% endif %}<time>{{ page.date | date: "%Y-%m-%d" }}</time></p>
+    {% if page.sample %}<p class="note">Sample post. Delete it before you share the site.</p>{% endif %}
+  </div>
+
+  {% if page.timeline %}
+  <section>
+    <h2 class="cmd"><b>$</b> cat timeline.log</h2>
+    <ol class="line all">
+    {% for t in page.timeline %}<li><div><time>{{ t.time }}</time><strong>{{ t.event }}</strong></div></li>
+    {% endfor %}</ol>
+  </section>
+  {% endif %}
+
+  <div class="read">
+    <div class="prose">
+{{ content }}
+    </div>
+    <aside>
+      {% if page.verdict %}<h2>Verdict</h2><p class="gold">{{ page.verdict }}</p>{% endif %}
+      {% if page.repo %}<h2>Code</h2><p><a href="{{ page.repo }}">view on github</a></p>{% endif %}
+      {% if page.tools %}<h2>Tools</h2><ul>{% for t in page.tools %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+      {% if page.techniques %}<h2>ATT&amp;CK</h2><ul>{% for t in page.techniques %}<li><a href="https://attack.mitre.org/techniques/{{ t.id | replace: '.', '/' }}/">{{ t.id }}</a><br>{{ t.name }}</li>{% endfor %}</ul>{% endif %}
+    </aside>
+  </div>
+  <p class="back"><a href="{{ '/posts/' | relative_url }}">cd ../posts</a></p>
+</article>

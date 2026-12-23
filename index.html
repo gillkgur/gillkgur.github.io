@@ -1,0 +1,72 @@
+---
+layout: default
+---
+{% assign walks = site.posts | where: "kind", "walkthrough" %}
+{% assign projects = site.posts | where: "kind", "project" %}
+{% assign playbooks = site.posts | where: "kind", "playbook" %}
+{% assign nbooks = playbooks | size %}
+{% if nbooks < 3 %}{% assign projects = projects | concat: playbooks | sort: "date" | reverse %}{% endif %}
+{% include grid.html class="full" %}
+{% include header.html %}
+<div class="wrap">
+<div class="intro home">
+  <h1>{{ site.name }}<i class="cursor" aria-hidden="true"></i></h1>
+  <p class="lead">{{ site.role }} {{ site.intro }}</p>
+</div>
+
+<section id="walkthroughs">
+  <div class="head">
+    <h2 class="cmd"><b>$</b> ls walkthroughs<span id="flag"></span></h2>
+    <div class="filters" role="group" aria-label="Filter by type">
+      <button type="button" aria-pressed="true" data-f="all">all</button>
+      {% assign types = walks | map: "type" | uniq | sort %}
+      {% for t in types %}<button type="button" aria-pressed="false" data-f="{{ t }}">{{ t }}</button>{% endfor %}
+    </div>
+  </div>
+  <ul class="cards">
+  {% for post in walks limit: 6 %}{% include card.html post=post %}{% endfor %}
+  </ul>
+</section>
+
+{% assign n = projects | size %}{% if n > 0 %}
+<section id="projects">
+  <h2 class="cmd"><b>$</b> ls projects</h2>
+  <ul class="cards">
+  {% for post in projects %}{% include card.html post=post %}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if nbooks > 2 %}
+<section id="playbooks">
+  <h2 class="cmd"><b>$</b> ls playbooks</h2>
+  <ul class="cards">
+  {% for post in playbooks %}{% include card.html post=post %}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if site.data.certs %}
+<section id="certs">
+  <h2 class="cmd"><b>$</b> cat certs.txt</h2>
+  <ul class="certs">
+  {% for c in site.data.certs %}<li><strong>{% if c.link %}<a href="{{ c.link }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</strong><span>{{ c.issuer }}</span><time>{{ c.date }}</time></li>
+  {% endfor %}</ul>
+</section>
+{% endif %}
+
+<section id="latest">
+  <div class="head">
+    <h2 class="cmd"><b>$</b> cat latest-case.log</h2>
+    <a class="small" href="{{ '/posts/' | relative_url }}">all posts</a>
+  </div>
+  <ol class="line">
+  {% for p in site.posts limit: 5 %}<li><a href="{{ p.url | relative_url }}"><time>{{ p.date | date: "%Y-%m-%d" }}</time><strong>{{ p.title }}</strong><span>{{ p.type | default: p.kind }}</span></a></li>
+  {% endfor %}</ol>
+</section>
+
+<section id="prompt" hidden data-name="{{ site.name | escape }}" data-role="{{ site.role | escape }}" data-email="{{ site.email | escape }}">
+  <div class="shell"><label for="cmd">$</label><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="try help" aria-label="Type a command"></div>
+  <p id="out" aria-live="polite"></p>
+</section>
+</div>

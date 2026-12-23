@@ -1,0 +1,13 @@
+---
+layout: default
+title: All posts
+permalink: /posts/
+---
+{% include grid.html class="strip" %}
+{% include header.html %}
+<div class="wrap">
+  <div class="intro"><h1>All posts</h1><p class="lead">Everything I've published, newest first.</p></div>
+  <ol class="log">
+  {% for p in site.posts %}<li><a href="{{ p.url | relative_url }}"><time>{{ p.date | date: "%Y-%m-%d" }}</time><strong>{{ p.title }}</strong><span>{{ p.type | default: p.kind }}</span></a></li>
+  {% endfor %}</ol>
+</div>
