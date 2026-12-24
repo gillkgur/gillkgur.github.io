@@ -1,0 +1,46 @@
+---
+layout: default
+title: Skills
+permalink: /skills/
+---
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.skills .card h2{font-size:21px;color:var(--green)}
+.skills dt{margin-top:16px;font-size:15px;color:var(--dim)}
+.skills dd{display:flex;flex-wrap:wrap;gap:4px 20px;margin:4px 0 0}
+.proof{margin-top:20px;border-bottom:1px solid #262c29}
+.proof li{display:flex;flex-wrap:wrap;gap:2px 28px;padding:14px 0;border-top:1px solid #262c29}
+.proof li:target{background:var(--panel)}
+.proof strong{flex:0 0 200px;font-weight:400;color:var(--green)}
+.proof span{flex:1 1 260px;display:flex;flex-wrap:wrap;gap:2px 24px}
+</style>
+{% include grid.html class="strip" %}
+{% include header.html %}
+<div class="wrap">
+  {% assign used = "|" %}
+  {% for p in site.posts %}{% for t in p.tools %}{% assign key = t | downcase %}{% assign used = used | append: key | append: "|" %}{% endfor %}{% endfor %}
+  {% assign levels = "often,comfortable,learning" | split: "," %}
+  {% capture proof %}{% for g in site.data.skills %}{% for l in levels %}{% for s in g[l] %}{% assign key = s | downcase %}{% assign find = "|" | append: key | append: "|" %}{% if used contains find %}<li id="skill-{{ s | slugify }}"><strong>{{ s }}</strong><span>{% for p in site.posts %}{% for t in p.tools %}{% assign tool = t | downcase %}{% if tool == key %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}{% endfor %}{% endfor %}</span></li>
+    {% endif %}{% endfor %}{% endfor %}{% endfor %}{% endcapture %}
+
+  <div class="intro"><h1>Skills</h1><p class="lead">What I work with day to day, and what I'm still learning.{% if proof contains "<li" %} Underlined skills link to the posts where I used them.{% endif %}</p></div>
+
+  <section>
+    <h2 class="cmd"><b>$</b> cat skills.txt</h2>
+    <div class="cards skills">
+    {% for g in site.data.skills %}<div class="card">
+      <h2>{{ g.group }}</h2>
+      <dl>
+      {% for l in levels %}{% if g[l] %}<dt>{% if l == "often" %}use often{% else %}{{ l }}{% endif %}</dt>
+      <dd>{% for s in g[l] %}{% assign key = s | downcase %}{% assign find = "|" | append: key | append: "|" %}{% if used contains find %}<a href="#skill-{{ s | slugify }}">{{ s }}</a>{% else %}<span>{{ s }}</span>{% endif %}{% endfor %}</dd>
+      {% endif %}{% endfor %}</dl>
+    </div>
+    {% endfor %}</div>
+  </section>
+
+  {% if proof contains "<li" %}<section>
+    <h2 class="cmd"><b>$</b> grep -r skills posts/</h2>
+    <ul class="proof">
+    {{ proof }}</ul>
+  </section>{% endif %}
+</div>
