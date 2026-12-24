@@ -2,7 +2,7 @@
 title: "Exxtensity"
 summary: "Checking suspicious browser extensions and finding the one that logs keystrokes."
 kind: walkthrough
-type: endpoint
+type: BTL1
 platform: BTLO
 level: easy
 verdict: "True positive. The lab's copy of Privacy Badger was logging keystrokes."
