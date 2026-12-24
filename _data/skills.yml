@@ -1,22 +1,21 @@
-# EXAMPLES ONLY. Replace these with your own skills before you upload.
-#
 # A skill links to your posts by itself when its name matches one in a
 # post's "tools" line. Capitals don't matter, spelling does.
 # Leave out any level you don't need.
 
 - group: "Offensive"
-  often: [Example skill, Another skill]
-  comfortable: [Example skill]
-  learning: [Example skill]
+  often: [Nmap, Metasploit, Sliver, Shodan, SSH tunneling, C2 redirectors]
+  comfortable: [Burp Suite, Nessus, Chisel, Proxychains, socat, Gobuster, Subfinder, enum4linux, Searchsploit, John the Ripper]
+  learning: [Active Directory attacks, Impacket, Mimikatz, Ligolo-ng]
 
 - group: "Defensive"
-  often: [Wireshark, CyberChef]
-  comfortable: [Event Viewer, Splunk]
-  learning: [Volatility 3, oletools]
+  often: [Wireshark, CyberChef, PCAP analysis, MITRE ATT&CK]
+  comfortable: [Event Viewer, Splunk, dd disk imaging]
+  learning: [Volatility 3, KAPE, FTK Imager, oletools]
 
 - group: "AI red teaming"
-  learning: [Example skill, Another skill]
+  learning: [Prompt injection, Jailbreaking, RAG poisoning, PyRIT, Promptfoo, OWASP LLM Top 10, MITRE ATLAS]
 
 - group: "Scripting and systems"
-  often: [Example skill]
-  comfortable: [Example skill, Another skill]
+  often: [Python, Bash, Linux, Git, Claude Code, Nginx, iptables]
+  comfortable: [PowerShell, SQL, MySQL, Oracle, Docker, AWS EC2, GCP Compute Engine, Proxmox, ESXi]
+  learning: [Ansible, Kubernetes]
