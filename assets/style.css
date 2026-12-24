@@ -115,4 +115,4 @@ pre .c,pre .c1{color:#87928b}pre .k,pre .nb,pre .kd{color:var(--green)}pre .s,pr
   .line a,.line div{padding:0 0 0 34px}
 }
 
-
+@media(max-width:600px){.top nav{gap:8px 16px;font-size:14px}}
